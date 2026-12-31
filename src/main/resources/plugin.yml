@@ -1,0 +1,25 @@
+name: SurvivalVsCreative
+version: '${version}'
+main: com.survivalvscreative.SurvivalVsCreative
+api-version: '1.20'
+description: Pertandingan tim Survival melawan Creative
+depend: [Essentials]
+
+commands:
+  sv:
+    description: Perintah utama SurvivalVsCreative
+    usage: /sv help
+    aliases: [survivalvscreative]
+
+permissions:
+  survivalvscreative.use:
+    description: Melihat status, info, dan tim
+    default: true
+  survivalvscreative.admin:
+    description: Mengelola pertandingan
+    default: op
+    children:
+      survivalvscreative.use: true
+  survivalvscreative.bypass:
+    description: Boleh mengganti gamemode tanpa batasan tim
+    default: op
