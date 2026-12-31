@@ -1,0 +1,36 @@
+plugins {
+    id 'java'
+}
+
+group = 'com.survivalvscreative'
+version = '1.0.0'
+
+repositories {
+    mavenCentral()
+    maven { url = 'https://repo.papermc.io/repository/maven-public/' }
+    maven { url = 'https://repo.essentialsx.net/releases/' }
+}
+
+dependencies {
+    compileOnly 'io.papermc.paper:paper-api:1.20.1-R0.1-SNAPSHOT'
+    compileOnly('net.essentialsx:EssentialsX:2.20.1') { transitive = false }
+}
+
+java {
+    toolchain { languageVersion = JavaLanguageVersion.of(17) }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.release = 17
+}
+
+processResources {
+    def props = [version: project.version]
+    inputs.properties(props)
+    filesMatching('plugin.yml') { expand props }
+}
+
+jar {
+    archiveBaseName = 'SurvivalVsCreative'
+}
